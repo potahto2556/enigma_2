@@ -1,4 +1,7 @@
+
 package com.enigma.model;
+
+import java.util.Objects;
 
 public class Person {
 
@@ -7,9 +10,9 @@ public class Person {
     private String gender;
 
     public Person(String name, int age, String gender) {
-        this.name = name;
-        this.age = age;
-        this.gender = gender;
+        setName(name);
+        setAge(age);
+        setGender(gender);
     }
 
     public String getName() {
@@ -25,14 +28,30 @@ public class Person {
     }
 
     public void setName(String name) {
-        this.name = name;
+        Objects.requireNonNull(name, "Name cannot be null");
+
+        if (name.isBlank()) {
+            throw new IllegalArgumentException("Name cannot be empty");
+        }
+
+        this.name = name.trim();
     }
 
     public void setAge(int age) {
+        if (age <= 0) {
+            throw new IllegalArgumentException("Age must be positive");
+        }
+
         this.age = age;
     }
 
     public void setGender(String gender) {
-        this.gender = gender;
+        Objects.requireNonNull(gender, "Gender cannot be null");
+
+        if (gender.isBlank()) {
+            throw new IllegalArgumentException("Gender cannot be empty");
+        }
+
+        this.gender = gender.trim();
     }
 }

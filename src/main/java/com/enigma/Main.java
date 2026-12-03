@@ -116,14 +116,26 @@ public class Main {
                 "Television Producer", "Studio 7", "Connected to all four suspects");
         enigmaCase.addVictim(victim);
 
-        Location studio = new Location("Studio 7",
-                "The locked broadcasting studio where Evan disappeared.");
-        Location securityRoom = new Location("Security Room",
-                "The room containing security footage and access records.");
-        Location editingRoom = new Location("Editing Room",
-                "The room containing old recordings and audio evidence.");
-        Location archiveRoom = new Location("Archive Room",
-                "The room containing old case files and Maya's belongings.");
+        Location studio = new Location(
+        "LOC-001",
+        "Studio 7",
+        "The locked broadcasting studio where Evan disappeared."
+        );
+        Location securityRoom = new Location(
+        "LOC-002",
+        "Security Room",
+        "The room containing security footage and access records."
+        );
+        Location editingRoom = new Location(
+        "LOC-003",
+        "Editing Room",
+        "The room containing old recordings and audio evidence."
+        );
+        Location archiveRoom = new Location(
+        "LOC-004",
+        "Archive Room",
+        "The room containing old case files and Maya's belongings."
+        );
 
         enigmaCase.addLocation(studio);
         enigmaCase.addLocation(securityRoom);
@@ -197,8 +209,7 @@ public class Main {
         for (Clue clue : clues) {
             if (!collectedClueIds.contains(clue.getId())) {
                 collectedClueIds.add(clue.getId());
-                Evidence evidence = investigationService.collectEvidence(clue);
-                detective.collectEvidence(evidence);
+                investigationService.investigateClue(detective, clue);
                 enigmaCase.addClue(clue);
 
                 System.out.println("\nNEW CLUE: " + clue.getName());
