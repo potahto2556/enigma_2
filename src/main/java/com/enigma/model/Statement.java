@@ -1,65 +1,75 @@
 package com.enigma.model;
 
-public class Statement {
+import java.util.Objects;
 
+public class Statement {
     private String speaker;
     private String statementText;
     private boolean suspicious;
     private int importanceLevel;
 
-    // Constructor
     public Statement(String speaker, String statementText,
                      boolean suspicious, int importanceLevel) {
 
-        this.speaker = speaker;
-        this.statementText = statementText;
+        this.speaker = validate(speaker, "Speaker");
+        this.statementText = validate(statementText, "Statement text");
         this.suspicious = suspicious;
-        this.importanceLevel = importanceLevel;
+        setImportanceLevel(importanceLevel);
     }
 
-    // Get speaker
+    private String validate(String value, String fieldName) {
+        Objects.requireNonNull(value, fieldName + " cannot be null");
+
+        if (value.isBlank()) {
+            throw new IllegalArgumentException(
+                    fieldName + " cannot be empty"
+            );
+        }
+
+        return value.trim();
+    }
+
+    // Getters
     public String getSpeaker() {
         return speaker;
     }
 
-    // Get statement text
     public String getStatementText() {
         return statementText;
     }
 
-    // Check if statement is suspicious
     public boolean isSuspicious() {
         return suspicious;
     }
 
-    // Get importance level
     public int getImportanceLevel() {
         return importanceLevel;
     }
 
-    // Set speaker
+    // Setters
     public void setSpeaker(String speaker) {
-        this.speaker = speaker;
+        this.speaker = validate(speaker, "Speaker");
     }
 
-    // Set statement text
     public void setStatementText(String statementText) {
-        this.statementText = statementText;
+        this.statementText = validate(statementText, "Statement text");
     }
 
-    // Set suspicious status
     public void setSuspicious(boolean suspicious) {
         this.suspicious = suspicious;
     }
 
-    // Set importance level
     public void setImportanceLevel(int importanceLevel) {
+        if (importanceLevel < 0) {
+            throw new IllegalArgumentException(
+                    "Importance level cannot be negative"
+            );
+        }
         this.importanceLevel = importanceLevel;
     }
 
     // Display statement
     public void displayStatement() {
-
         System.out.println("===== STATEMENT =====");
         System.out.println("Speaker: " + speaker);
         System.out.println("Statement: " + statementText);

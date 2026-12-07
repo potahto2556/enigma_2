@@ -1,5 +1,7 @@
 package com.enigma.model;
 
+import java.util.Objects;
+
 public class Victim extends Person {
 
     private String causeOfDeath;
@@ -15,14 +17,29 @@ public class Victim extends Person {
 
         super(name, age, gender);
 
-        this.causeOfDeath = causeOfDeath;
-        this.occupation = occupation;
-        this.lastSeenLocation = lastSeenLocation;
-        this.relationshipToSuspects = relationshipToSuspects;
+        this.causeOfDeath = validate(causeOfDeath, "Cause of death");
+        this.occupation = validate(occupation, "Occupation");
+        this.lastSeenLocation = validate(
+                lastSeenLocation, "Last seen location"
+        );
+        this.relationshipToSuspects = validate(
+                relationshipToSuspects, "Relationship to suspects"
+        );
+    }
+
+    private String validate(String value, String fieldName) {
+        Objects.requireNonNull(value, fieldName + " cannot be null");
+
+        if (value.isBlank()) {
+            throw new IllegalArgumentException(
+                    fieldName + " cannot be empty"
+            );
+        }
+
+        return value.trim();
     }
 
     // Getters
-
     public String getCauseOfDeath() {
         return causeOfDeath;
     }
@@ -40,25 +57,27 @@ public class Victim extends Person {
     }
 
     // Setters
-
     public void setCauseOfDeath(String causeOfDeath) {
-        this.causeOfDeath = causeOfDeath;
+        this.causeOfDeath = validate(causeOfDeath, "Cause of death");
     }
 
     public void setOccupation(String occupation) {
-        this.occupation = occupation;
+        this.occupation = validate(occupation, "Occupation");
     }
 
     public void setLastSeenLocation(String lastSeenLocation) {
-        this.lastSeenLocation = lastSeenLocation;
+        this.lastSeenLocation = validate(
+                lastSeenLocation, "Last seen location"
+        );
     }
 
     public void setRelationshipToSuspects(String relationshipToSuspects) {
-        this.relationshipToSuspects = relationshipToSuspects;
+        this.relationshipToSuspects = validate(
+                relationshipToSuspects, "Relationship to suspects"
+        );
     }
 
     // Display victim information
-
     public void displayVictimInfo() {
         System.out.println("----- Victim Information -----");
         System.out.println("Name: " + getName());

@@ -1,13 +1,13 @@
 package com.enigma.model;
 
-public class Suspect extends Person {
+import java.util.Objects;
 
+public class Suspect extends Person {
     private String motive;
     private String alibi;
     private String relationshipToVictim;
     private int suspicionLevel;
-    private boolean guilty;
-
+    private final boolean guilty;
     public Suspect(String name, int age, String gender,
                    String motive, String alibi,
                    String relationshipToVictim,
@@ -15,12 +15,28 @@ public class Suspect extends Person {
 
         super(name, age, gender);
 
-        this.motive = motive;
-        this.alibi = alibi;
-        this.relationshipToVictim = relationshipToVictim;
-        this.suspicionLevel = suspicionLevel;
+        this.motive = validate(motive, "Motive");
+        this.alibi = validate(alibi, "Alibi");
+        this.relationshipToVictim = validate(
+                relationshipToVictim, "Relationship to victim"
+        );
+
+        setSuspicionLevel(suspicionLevel);
         this.guilty = guilty;
     }
+
+    private String validate(String value, String fieldName) {
+        Objects.requireNonNull(value, fieldName + " cannot be null");
+
+        if (value.isBlank()) {
+            throw new IllegalArgumentException(
+                    fieldName + " cannot be empty"
+            );
+        }
+
+        return value.trim();
+    }
+
     // Getters
 
     public String getMotive() {
@@ -46,27 +62,30 @@ public class Suspect extends Person {
     // Setters
 
     public void setMotive(String motive) {
-        this.motive = motive;
+        this.motive = validate(motive, "Motive");
     }
 
     public void setAlibi(String alibi) {
-        this.alibi = alibi;
+        this.alibi = validate(alibi, "Alibi");
     }
 
     public void setRelationshipToVictim(String relationshipToVictim) {
-        this.relationshipToVictim = relationshipToVictim;
+        this.relationshipToVictim = validate(
+                relationshipToVictim, "Relationship to victim"
+        );
     }
 
     public void setSuspicionLevel(int suspicionLevel) {
+        if (suspicionLevel < 0) {
+            throw new IllegalArgumentException(
+                    "Suspicion level cannot be negative"
+            );
+        }
+
         this.suspicionLevel = suspicionLevel;
     }
 
-    public void setGuilty(boolean guilty) {
-        this.guilty = guilty;
-    }
-
     // Display suspect information
-
     public void displaySuspectInfo() {
         System.out.println("----- Suspect Information -----");
         System.out.println("Name: " + getName());
