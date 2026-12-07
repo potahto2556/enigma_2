@@ -1,0 +1,8 @@
+# Java compiled files
+*.class
+
+# Maven build output
+target/
+
+# IDE build output
+out/
