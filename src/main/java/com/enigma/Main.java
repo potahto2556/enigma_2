@@ -18,6 +18,9 @@ import java.util.Scanner;
 
 /** Starts the console game and handles the player's choices. */
 public class Main {
+    private static final int SECURITY_LOG_CLUE_ID = 3;
+    private static final int DELETED_CCTV_CLUE_ID = 4;
+    private static final int ALTERED_ARCHIVE_CLUE_ID = 6;
     private final Scanner scanner = new Scanner(System.in);
     private final InvestigationService investigationService = new InvestigationService();
     private final InterrogationService interrogationService = new InterrogationService(scanner);
@@ -25,7 +28,6 @@ public class Main {
     private final ScoreService scoreService = new ScoreService();
 
     // ArrayLists remember which clues and suspects have already been handled.
-    private final ArrayList<Integer> collectedClueIds = new ArrayList<>();
     private final ArrayList<String> interviewedSuspects = new ArrayList<>();
 
     private Detective detective;
@@ -207,8 +209,7 @@ public class Main {
 
         System.out.println("\nYou search " + selectedLocation.getName() + ".");
         for (Clue clue : clues) {
-            if (!collectedClueIds.contains(clue.getId())) {
-                collectedClueIds.add(clue.getId());
+            if (!detective.hasCollectedEvidence(clue.getId())) {
                 investigationService.investigateClue(detective, clue);
                 enigmaCase.addClue(clue);
 
@@ -263,14 +264,13 @@ public class Main {
     }
 
     private void makeAccusation() {
-        if (!collectedClueIds.contains(3)
-                || !collectedClueIds.contains(4)
-                || !collectedClueIds.contains(6)) {
+        if (!detective.hasCollectedEvidence(SECURITY_LOG_CLUE_ID)
+                || !detective.hasCollectedEvidence(DELETED_CCTV_CLUE_ID)
+                || !detective.hasCollectedEvidence(ALTERED_ARCHIVE_CLUE_ID)) {
             System.out.println("\nFirst collect the security access log, deleted CCTV footage, "
-                    + "and altered archive file.");
+                + "and altered archive file.");
             return;
         }
-
         Suspect accused = chooseSuspect();
         if (accused == null) {
             return;
