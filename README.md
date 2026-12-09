@@ -38,35 +38,36 @@ ENIGMA incorporates several fundamental Java programming concepts:
 
 ## 🚀 Getting Started
 
+## Installation
+
 ### Prerequisites
+- Java Development Kit (JDK) 21 or higher
+- Apache Maven
 
-- Java Development Kit (JDK 8 or above)
-- Any Java-supported IDE (IntelliJ IDEA, Eclipse, or VS Code)
+### Steps
 
-### Installation
-
-1. Clone this repository:
+1. Clone the repository:
 
    ```bash
-   git clone <(https://github.com/potahto2556/enigma_2)>
+   git clone https://github.com/potahto2556/enigma_2.git
    ```
 
 2. Navigate to the project directory:
 
    ```bash
-   cd ENIGMA
+   cd enigma_2
    ```
 
-3. Compile the Java source files:
+3. Compile the project:
 
    ```bash
-   javac Main.java
+   mvn clean compile
    ```
 
 4. Run the game:
 
    ```bash
-   java Main
+   java -cp target/classes com.enigma.Main
    ```
 
 *Note: Adjust the compilation command if the project contains multiple Java files or packages.*
