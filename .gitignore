@@ -6,3 +6,8 @@ target/
 
 # IDE build output
 out/
+
+.idea/
+out/
+target/
+*.class
