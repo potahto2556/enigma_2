@@ -153,12 +153,12 @@ public class Main {
         addSuspect("Ivy", 27, "Female", "Wanted to protect her family and Maya's secrets.",
                 "Claims she was in the station lobby.", "Maya's younger sister", 30, false);
 
-        addClue(1, "Broken watch", "It stopped at 11:47 PM, when the blackout began.", studio);
-        addClue(2, "Red thread", "A piece of red thread is caught on the Studio 7 door.", studio);
-        addClue(3, "Security access log", "An administration card was used at 11:48 PM.", securityRoom);
-        addClue(4, "Deleted CCTV footage", "The three-minute blackout segment was manually deleted.", securityRoom);
-        addClue(5, "Evan's audio recording", "Evan was reviewing the old case involving Maya before he disappeared.", editingRoom);
-        addClue(6, "Altered archive file", "A security record from Maya's case was changed five years ago.", archiveRoom);
+        addClue(1, "Broken watch","It stopped at 11:47 PM, when the blackout began.", studio, false);
+        addClue(2, "Red thread", "A piece of red thread is caught on the Studio 7 door.", studio, false);
+        addClue(3, "Security access log","An administration card was used at 11:48 PM.", securityRoom, true);
+        addClue(4, "Deleted CCTV footage","The three-minute blackout segment was manually deleted.", securityRoom, true);
+        addClue(5, "Evan's audio recording","Evan was reviewing the old case involving Maya before he disappeared.",editingRoom, false);
+        addClue(6, "Altered archive file","A security record from Maya's case was changed five years ago.",archiveRoom, true);
     }
 
     private void addSuspect(String name, int age, String gender, String motive,
@@ -168,8 +168,8 @@ public class Main {
         enigmaCase.addSuspect(suspect);
     }
 
-    private void addClue(int id, String name, String description, Location location) {
-        Clue clue = new Clue(id, name, description, location);
+    private void addClue(int id, String name, String description, Location location, boolean important) {
+        Clue clue = new Clue(id, name, description, location, important);
         investigationService.addClue(clue);
     }
 

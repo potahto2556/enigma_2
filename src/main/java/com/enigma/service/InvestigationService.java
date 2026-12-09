@@ -1,9 +1,11 @@
+
 package com.enigma.service;
 
 import com.enigma.model.Clue;
 import com.enigma.model.Detective;
 import com.enigma.model.Evidence;
 import com.enigma.model.Location;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -16,14 +18,9 @@ public class InvestigationService {
         availableClues = new ArrayList<>();
     }
 
-    // Adding a clue to the investigation
+    // Add a clue to the investigation
     public void addClue(Clue clue) {
         Objects.requireNonNull(clue, "Clue cannot be null");
-
-        Objects.requireNonNull(
-                clue.getLocation(),
-                "Clue must have a location"
-        );
 
         for (Clue existingClue : availableClues) {
             if (existingClue.getId() == clue.getId()) {
@@ -51,7 +48,7 @@ public class InvestigationService {
         return List.copyOf(locationClues);
     }
 
-    // Creating evidence from a clue
+    // Create evidence from a clue
     public Evidence collectEvidence(Clue clue) {
         Objects.requireNonNull(clue, "Clue cannot be null");
 
@@ -59,8 +56,7 @@ public class InvestigationService {
                 clue.getId(),
                 clue.getName(),
                 clue.getDescription(),
-                clue,
-                true
+                clue
         );
     }
 
@@ -68,12 +64,6 @@ public class InvestigationService {
     public void investigateClue(Detective detective, Clue clue) {
         Objects.requireNonNull(detective, "Detective cannot be null");
         Objects.requireNonNull(clue, "Clue cannot be null");
-
-        for (Evidence existingEvidence : detective.getCollectedEvidence()) {
-            if (existingEvidence.getId() == clue.getId()) {
-                return;
-            }
-        }
 
         Evidence evidence = collectEvidence(clue);
         detective.collectEvidence(evidence);

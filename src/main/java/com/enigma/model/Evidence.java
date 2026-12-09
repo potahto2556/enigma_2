@@ -9,10 +9,8 @@ public class Evidence {
     private final String name;
     private final String description;
     private final Clue clue;
-    private final boolean important;
 
-    public Evidence(int id, String name, String description,
-                    Clue clue, boolean important) {
+    public Evidence(int id, String name, String description, Clue clue) {
 
         if (id <= 0) {
             throw new IllegalArgumentException(
@@ -26,10 +24,9 @@ public class Evidence {
         this.clue = Objects.requireNonNull(
                 clue, "Evidence must be linked to a clue"
         );
-        this.important = important;
     }
 
-    private String validate(String value, String fieldName) {
+    private static String validate(String value, String fieldName) {
         Objects.requireNonNull(value, fieldName + " cannot be null");
 
         if (value.isBlank()) {
@@ -58,6 +55,6 @@ public class Evidence {
     }
 
     public boolean isImportant() {
-        return important;
+        return clue.isImportant();
     }
 }
