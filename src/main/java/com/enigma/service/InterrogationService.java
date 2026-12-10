@@ -4,14 +4,25 @@ package com.enigma.service;
 import com.enigma.model.Question;
 import com.enigma.model.Suspect;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Scanner;
+import java.util.Set;
 
 public class InterrogationService {
 
+    private static final int END_INTERVIEW_OPTION = 4;
+    private static final int SUSPICION_INCREASE = 10;
+    private static final int MAX_SUSPICION = 100;
+    private static final String DEAN_NAME = "Dean";
+
     private final Scanner scanner;
     private final List<Question> questions;
+    private final Map<String, Set<Integer>> askedQuestions;
 
     public InterrogationService(Scanner scanner) {
         this.scanner = Objects.requireNonNull(
@@ -23,6 +34,8 @@ public class InterrogationService {
                 new Question(2, "What was your relationship with Evan?", "Relationship"),
                 new Question(3, "What do you know about Maya's old case?", "Motive")
         );
+
+        askedQuestions = new HashMap<>();
     }
 
     public void interrogate(Suspect suspect) {
@@ -33,25 +46,48 @@ public class InterrogationService {
         System.out.println("Relationship to Evan: "
                 + suspect.getRelationshipToVictim());
 
+        Set<Integer> suspectAskedQuestions =
+                askedQuestions.computeIfAbsent(
+                        suspect.getName(),
+                        key -> new HashSet<>()
+                );
+
         boolean interviewing = true;
 
         while (interviewing) {
-            System.out.println("\nChoose a question:");
+
+            List<Question> unansweredQuestions = new ArrayList<>();
 
             for (Question question : questions) {
+                if (!suspectAskedQuestions.contains(question.getId())) {
+                    unansweredQuestions.add(question);
+                }
+            }
+
+            if (unansweredQuestions.isEmpty()) {
+                System.out.println("\nAll questions have been asked.");
+                break;
+            }
+
+            System.out.println("\nChoose a question:");
+
+            for (Question question : unansweredQuestions) {
                 question.displayQuestion();
             }
 
-            System.out.println("4. End the interview");
+            System.out.println(END_INTERVIEW_OPTION + ". End the interview");
 
-            int choice = readChoice();
+            int choice = readChoice(suspectAskedQuestions);
 
-            if (choice == 4) {
+            if (choice == END_INTERVIEW_OPTION) {
                 interviewing = false;
                 continue;
             }
 
             Question selectedQuestion = getQuestion(choice);
+
+            // Mark the question as asked for this suspect.
+            suspectAskedQuestions.add(choice);
 
             System.out.println("\nDetective: "
                     + selectedQuestion.getQuestionText());
@@ -59,13 +95,16 @@ public class InterrogationService {
             System.out.println(suspect.getName() + ": "
                     + getAnswer(suspect, choice));
 
-            // Dean's answer about the deleted footage increases suspicion.
-            if ("Dean".equals(suspect.getName())
-                    && choice == 3
-                    && suspect.getSuspicionLevel() < 100) {
+            // Dean's answer about the old case increases suspicion once.
+            if (DEAN_NAME.equals(suspect.getName())
+                    && choice == 3) {
 
                 suspect.setSuspicionLevel(
-                        Math.min(100, suspect.getSuspicionLevel() + 10)
+                        Math.min(
+                                MAX_SUSPICION,
+                                suspect.getSuspicionLevel()
+                                        + SUSPICION_INCREASE
+                        )
                 );
             }
         }
@@ -99,7 +138,7 @@ public class InterrogationService {
             return "I was afraid people would blame me, so I kept quiet.";
         }
 
-        if ("Dean".equals(name)) {
+        if (DEAN_NAME.equals(name)) {
             if (choice == 1) return "I was checking the security system.";
             if (choice == 2) return "I was responsible for security at the station.";
             return "I cannot explain why that old security record was changed.";
@@ -111,7 +150,7 @@ public class InterrogationService {
         return "Maya warned me not to trust the people who were with her that night.";
     }
 
-    private int readChoice() {
+    private int readChoice(Set<Integer> askedQuestions) {
         while (true) {
             System.out.print("Question number: ");
 
@@ -120,14 +159,23 @@ public class InterrogationService {
             try {
                 int choice = Integer.parseInt(answer);
 
-                if (choice >= 1 && choice <= 4) {
+                if (choice == END_INTERVIEW_OPTION) {
                     return choice;
                 }
+
+                if (choice >= 1 && choice <= questions.size()
+                        && !askedQuestions.contains(choice)) {
+                    return choice;
+                }
+
             } catch (NumberFormatException ignored) {
                 // Ask again if the input was not a number.
             }
 
-            System.out.println("Enter a number from 1 to 4.");
+            System.out.println(
+                    "Enter an unanswered question number or "
+                            + END_INTERVIEW_OPTION + " to end."
+            );
         }
     }
 
