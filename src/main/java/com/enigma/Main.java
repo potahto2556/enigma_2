@@ -215,7 +215,7 @@ public class Main {
 
                 System.out.println("\nNEW CLUE: " + clue.getName());
                 System.out.println(clue.getDescription());
-                scoreService.awardCluePoints(detective);
+                scoreService.awardCluePoints(detective, clue.getId());
                 foundNewClue = true;
             }
         }
@@ -234,7 +234,7 @@ public class Main {
         interrogationService.interrogate(suspect);
         if (!interviewedSuspects.contains(suspect.getName())) {
             interviewedSuspects.add(suspect.getName());
-            scoreService.awardInterrogationPoints(detective);
+            scoreService.awardInterrogationPoints(detective, suspect.getName());
         }
     }
 
